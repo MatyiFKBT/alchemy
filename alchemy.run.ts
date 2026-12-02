@@ -33,7 +33,9 @@ export default Alchemy.Stack(
         body: Output.interpolate`
           ## Preview Deployed
 
-          **URL:** ${worker.url}
+          **Website URL:** ${website.url}
+          **API URL:** ${worker.url}
+          
 
           Built from commit ${process.env.GITHUB_SHA?.slice(0, 7)}
 
