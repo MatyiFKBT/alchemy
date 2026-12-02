@@ -13,6 +13,7 @@ const recentList = document.querySelector<HTMLElement>("#recent-list")!;
 const emptyState = document.querySelector<HTMLElement>("#empty-state")!;
 const objectCount = document.querySelector<HTMLElement>("#object-count")!;
 const connectionLabel = document.querySelector<HTMLElement>("#connection-label")!;
+const contentCount = document.querySelector<HTMLElement>("#content-count")!;
 
 type RecentObject = {
   key: string;
@@ -37,6 +38,12 @@ const rememberObject = (key: string) => {
 const setStatus = (message: string, state: "idle" | "success" | "error" = "idle") => {
   saveStatus.textContent = message;
   saveStatus.dataset.state = state;
+};
+
+const updateContentCount = () => {
+  const content = contentInput.value;
+  const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0;
+  contentCount.textContent = `${content.length} characters · ${wordCount} words`;
 };
 
 const objectUrl = (key: string) => `${apiUrl}/${encodeURIComponent(key)}`;
@@ -138,5 +145,7 @@ form.addEventListener("submit", async (event) => {
 });
 
 loadButton.addEventListener("click", () => void loadObject(keyInput.value.trim()));
+contentInput.addEventListener("input", updateContentCount);
 connectionLabel.textContent = apiUrl ? "Connected to R2" : "Local browser preview";
+updateContentCount();
 renderRecentObjects();
