@@ -355,6 +355,16 @@ textarea {
   transition: border-color 120ms, box-shadow 120ms;
 }
 
+.field-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 7px;
+  color: #9aa39c;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+}
+
 .editor-footer {
   min-height: 54px;
   flex-wrap: wrap;
