@@ -4,12 +4,16 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bun alchemy dev",
+    "dev": "vite",
+    "dev:alchemy": "bun alchemy dev",
+    "build": "vite build",
+    "preview": "vite preview",
     "test": "bun test"
   },
   "devDependencies": {
     "@alchemy.run/test": "^2.0.0-beta.87",
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "vite": "^8.4.1"
   },
   "peerDependencies": {
     "typescript": "^7"

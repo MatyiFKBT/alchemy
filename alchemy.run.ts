@@ -19,6 +19,11 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     const bucket = yield* Bucket;
     const worker = yield* Worker;
+    const website = yield* Cloudflare.Website.Vite("Website", {
+      env: {
+        VITE_API_URL: worker.url.as<string>(),
+      },
+    });
 
     if (process.env.PULL_REQUEST) {
       yield* GitHub.Comment("preview-comment", {
@@ -41,6 +46,7 @@ export default Alchemy.Stack(
     return {
       bucketName: bucket.bucketName,
       url: worker.url,
+      websiteUrl: website.url,
     };
   }),
 );

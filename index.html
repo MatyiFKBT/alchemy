@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A small visual workspace for saving and reading objects with Alchemy and Cloudflare R2."
+    />
+    <meta name="theme-color" content="#f4f6f3" />
+    <title>Object Studio | Alchemy</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Alchemy home">
+          <span class="brand-mark" aria-hidden="true">a</span>
+          <span>alchemy<span class="brand-light">/cloudflare</span></span>
+        </a>
+        <div class="connection-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connection-label">Starting workspace</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> OBJECT STORAGE WORKSPACE</p>
+            <h1>Small objects.<br /><em>Big possibilities.</em></h1>
+            <p class="hero-description">
+              A simple place to write, save, and retrieve text objects from your
+              Cloudflare R2 bucket.
+            </p>
+          </div>
+          <div class="hero-card" aria-label="Storage overview">
+            <div class="hero-card-top">
+              <span class="bucket-icon" aria-hidden="true">R2</span>
+              <span class="live-label"><span></span> READY</span>
+            </div>
+            <div class="hero-card-title">Your object space</div>
+            <div class="hero-card-caption">One bucket, ready for your ideas.</div>
+            <div class="hero-card-footer">
+              <span>OBJECTS IN THIS BROWSER</span>
+              <strong id="object-count">0</strong>
+            </div>
+          </div>
+          <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+          <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+        </section>
+
+        <section class="workspace" aria-label="Object workspace">
+          <form id="object-form" class="panel editor-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">EDITOR</p>
+                <h2>Make an object</h2>
+              </div>
+              <span class="step-number">01</span>
+            </div>
+
+            <label for="object-key">Object key</label>
+            <div class="key-input-wrap">
+              <span aria-hidden="true">/</span>
+              <input
+                id="object-key"
+                name="key"
+                type="text"
+                value="welcome.txt"
+                maxlength="128"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <label for="object-content">Content</label>
+            <textarea id="object-content" name="content" rows="8" spellcheck="true">Hello from Alchemy and Cloudflare R2.
+
+Change this text, save it, and load it again to try the full loop.</textarea>
+
+            <div class="editor-footer">
+              <span id="save-status" class="save-status" role="status" aria-live="polite">
+                Ready when you are.
+              </span>
+              <div class="button-row">
+                <button id="load-button" class="button button-secondary" type="button">
+                  Load object
+                </button>
+                <button class="button button-primary" type="submit">
+                  <span>Save object</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <aside class="panel recent-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">RECENT</p>
+                <h2>Your objects</h2>
+              </div>
+              <span class="step-number">02</span>
+            </div>
+            <p class="recent-description">
+              Keys you have worked with recently appear here.
+            </p>
+            <div id="recent-list" class="recent-list"></div>
+            <div id="empty-state" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">＋</div>
+              <strong>Your first object is waiting</strong>
+              <span>Save a note to see it in this list.</span>
+            </div>
+            <div class="tip-card">
+              <span class="tip-icon" aria-hidden="true">i</span>
+              <p>
+                <strong>Quick tip</strong>
+                <span>Use any short key, like <code>notes/today.txt</code>.</span>
+              </p>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Built for tinkering.</span>
+        <span>Alchemy <span aria-hidden="true">·</span> Cloudflare R2</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
